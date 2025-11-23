@@ -10,7 +10,7 @@ document.getElementById("cityInput").addEventListener("keyup", function (event) 
             return;
         }
 
-        fetch(`http://api.weatherapi.com/v1/current.json?key=0cefa4b38aae4e3595a95844251611&q=${city}`)
+       fetch(`https://api.weatherapi.com/v1/forecast.json?key=0cefa4b38aae4e3595a95844251611&q=${city}&days=7`)
             .then(res => res.json())
             // .then(data => console.log(data.location.name)
             .then(data => {
@@ -52,7 +52,7 @@ function success(position) {
     const lat = position.coords.latitude;
     const lon = position.coords.longitude;
 
-    fetch(`http://api.weatherapi.com/v1/current.json?key=0cefa4b38aae4e3595a95844251611&q=${lat},${lon}`)
+ fetch(`https://api.weatherapi.com/v1/forecast.json?key=0cefa4b38aae4e3595a95844251611&q=${lat},${lon}&days=7`)
         .then(res => res.json())
         .then(data => {
             console.log(data);
